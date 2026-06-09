@@ -1,0 +1,23 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37111.16 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "Retail_Transactions_SSAS", "Retail_Transactions_SSAS\Retail_Transactions_SSAS.dwproj", "{C79BAAA8-339B-68B1-15DD-71C791C753B6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C79BAAA8-339B-68B1-15DD-71C791C753B6}.Development|Default.ActiveCfg = Development
+		{C79BAAA8-339B-68B1-15DD-71C791C753B6}.Development|Default.Build.0 = Development
+		{C79BAAA8-339B-68B1-15DD-71C791C753B6}.Development|Default.Deploy.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {565A1E99-95B6-48B5-AAB6-BAB0D1B627F0}
+	EndGlobalSection
+EndGlobal

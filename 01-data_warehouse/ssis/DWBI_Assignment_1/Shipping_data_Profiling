@@ -1,0 +1,441 @@
+<?xml version="1.0"?>
+<DataProfile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources>
+    <DtsDataSource ID="{DF92F5C6-9D07-4187-81F7-A0378796E67E}" Name="Customer_data_Profiling">
+      <DtsConnectionManagerID>Customer_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{BF61955C-13F4-4FF5-8A9F-55A57A174790}" Name="LAPTOP-JEV89DM4.Retail_Transactions_Staging.sa">
+      <DtsConnectionManagerID>LAPTOP-JEV89DM4.Retail_Transactions_Staging.sa</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{8543CEAC-C11F-43BD-BC12-023D553B2697}" Name="Order_data_Profiling">
+      <DtsConnectionManagerID>Order_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{5E6801CB-7B54-448B-9585-48272DE81608}" Name="Order_Item_data_Profiling">
+      <DtsConnectionManagerID>Order_Item_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{87ED2D67-F339-480E-A8F5-A9B8824D485C}" Name="Product_data_Profiling">
+      <DtsConnectionManagerID>Product_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{E5033DD9-E842-4E4A-9163-1E5D4205922F}" Name="Shipping_data_Profiling">
+      <DtsConnectionManagerID>Shipping_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+  </DataSources>
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <Column IsWildCard="true" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnStatisticsProfileRequest ID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <Column IsWildCard="true" />
+      </ColumnStatisticsProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <Column IsWildCard="true" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <Column IsWildCard="true" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnPatternProfileRequest ID="PatternReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <Column IsWildCard="true" />
+        <MaxNumberOfPatterns>10</MaxNumberOfPatterns>
+        <PercentageDataCoverageDesired>95</PercentageDataCoverageDesired>
+        <CaseSensitive>false</CaseSensitive>
+        <Delimiters> \t\r\n</Delimiters>
+        <Symbols>,.;:-"'`~=&amp;/\\@!?()&lt;&gt;[]{}|#*^%</Symbols>
+        <TagTableName />
+      </ColumnPatternProfileRequest>
+      <CandidateKeyProfileRequest ID="KeyReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <KeyColumns>
+          <Column IsWildCard="true" />
+        </KeyColumns>
+        <ThresholdSetting>Specified</ThresholdSetting>
+        <KeyStrengthThreshold>0.95</KeyStrengthThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </CandidateKeyProfileRequest>
+      <FunctionalDependencyProfileRequest ID="FDReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgShipping" />
+        <DeterminantColumns>
+          <Column IsWildCard="true" />
+        </DeterminantColumns>
+        <DependentColumn IsWildCard="true" />
+        <ThresholdSetting>Specified</ThresholdSetting>
+        <FDStrengthThreshold>0.95</FDStrengthThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </FunctionalDependencyProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>117</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>1</MinValue>
+        <MaxValue>98517</MaxValue>
+        <Mean>49259</Mean>
+        <StdDev>28439.4082334121</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>1000007</MinValue>
+        <MaxValue>9999995</MaxValue>
+        <Mean>5496383.36738837</Mean>
+        <StdDev>2595364.32611089</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>1</MinValue>
+        <MaxValue>10</MaxValue>
+        <Mean>3.56570947146178</Mean>
+        <StdDev>2.92166207804018</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnLengthDistributionProfile ProfileRequestID="LengthDistReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+        <MinLength>7</MinLength>
+        <MaxLength>8</MaxLength>
+        <LengthDistribution>
+          <LengthDistributionItem>
+            <Length>7</Length>
+            <Count>33255</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>8</Length>
+            <Count>65145</Count>
+          </LengthDistributionItem>
+        </LengthDistribution>
+      </ColumnLengthDistributionProfile>
+      <ColumnLengthDistributionProfile ProfileRequestID="LengthDistReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+        <MinLength>1</MinLength>
+        <MaxLength>1</MaxLength>
+        <LengthDistribution>
+          <LengthDistributionItem>
+            <Length>1</Length>
+            <Count>98517</Count>
+          </LengthDistributionItem>
+        </LengthDistribution>
+      </ColumnLengthDistributionProfile>
+      <CandidateKeyProfile IsExact="true" ProfileRequestID="KeyReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <KeyColumns>
+          <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </KeyColumns>
+        <IsExactKey>true</IsExactKey>
+      </CandidateKeyProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>98517</NumberOfDistinctValues>
+      </ColumnValueDistributionProfile>
+      <CandidateKeyProfile IsExact="true" ProfileRequestID="KeyReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <KeyColumns>
+          <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </KeyColumns>
+        <IsExactKey>true</IsExactKey>
+      </CandidateKeyProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>98517</NumberOfDistinctValues>
+      </ColumnValueDistributionProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>3</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Standard</Value>
+            <Count>31203</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Same-Day</Value>
+            <Count>33942</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Express</Value>
+            <Count>33255</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>10</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>9</Value>
+            <Count>5209</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>3</Value>
+            <Count>16641</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>6</Value>
+            <Count>5220</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>7</Value>
+            <Count>5309</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>1</Value>
+            <Count>33942</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>10</Value>
+            <Count>5126</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>5</Value>
+            <Count>5268</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>2</Value>
+            <Count>16645</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>8</Value>
+            <Count>5134</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>2</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>1</Value>
+            <Count>7927</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>0</Value>
+            <Count>90590</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnPatternProfile ProfileRequestID="PatternReq" IsExact="false">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <TopRegexPatterns>
+          <PatternDistributionItem>
+            <RegexText>SAME-DAY</RegexText>
+            <Frequency>34</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>STANDARD</RegexText>
+            <Frequency>32</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>EXPRESS</RegexText>
+            <Frequency>33</Frequency>
+          </PatternDistributionItem>
+        </TopRegexPatterns>
+      </ColumnPatternProfile>
+      <ColumnPatternProfile ProfileRequestID="PatternReq" IsExact="false">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <Column Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <TopRegexPatterns>
+          <PatternDistributionItem>
+            <RegexText>0</RegexText>
+            <Frequency>92</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>1</RegexText>
+            <Frequency>8</Frequency>
+          </PatternDistributionItem>
+        </TopRegexPatterns>
+      </ColumnPatternProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Return_Flag" SqlDbType="VarChar" MaxLength="10" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Transaction_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Shipping_ID" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>true</IsExactFD>
+      </FunctionalDependencyProfile>
+      <FunctionalDependencyProfile IsExact="true" ProfileRequestID="FDReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgShipping" RowCount="98517" />
+        <DeterminantColumns>
+          <Column Name="Delivery_Days" SqlDbType="Int" MaxLength="0" Precision="10" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        </DeterminantColumns>
+        <DependentColumn Name="Shipping_Method" SqlDbType="VarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IsExactFD>false</IsExactFD>
+        <FDStrength>0.9990458</FDStrength>
+        <FDViolations>
+          <FDViolationItem>
+            <DeterminantValues>
+              <ColumnValue>3</ColumnValue>
+            </DeterminantValues>
+            <DependentValue>Express</DependentValue>
+            <SupportCount>16610</SupportCount>
+            <ViolationCount>31</ViolationCount>
+          </FDViolationItem>
+          <FDViolationItem>
+            <DeterminantValues>
+              <ColumnValue>5</ColumnValue>
+            </DeterminantValues>
+            <DependentValue>Standard</DependentValue>
+            <SupportCount>5249</SupportCount>
+            <ViolationCount>19</ViolationCount>
+          </FDViolationItem>
+          <FDViolationItem>
+            <DeterminantValues>
+              <ColumnValue>6</ColumnValue>
+            </DeterminantValues>
+            <DependentValue>Standard</DependentValue>
+            <SupportCount>5196</SupportCount>
+            <ViolationCount>24</ViolationCount>
+          </FDViolationItem>
+          <FDViolationItem>
+            <DeterminantValues>
+              <ColumnValue>7</ColumnValue>
+            </DeterminantValues>
+            <DependentValue>Standard</DependentValue>
+            <SupportCount>5289</SupportCount>
+            <ViolationCount>20</ViolationCount>
+          </FDViolationItem>
+        </FDViolations>
+      </FunctionalDependencyProfile>
+    </Profiles>
+  </DataProfileOutput>
+</DataProfile>

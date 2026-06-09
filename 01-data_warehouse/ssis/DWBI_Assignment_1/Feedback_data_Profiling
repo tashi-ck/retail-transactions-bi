@@ -1,0 +1,239 @@
+<?xml version="1.0"?>
+<DataProfile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schemas.microsoft.com/sqlserver/2008/DataDebugger/">
+  <ProfileVersion>1.0</ProfileVersion>
+  <DataSources>
+    <DtsDataSource ID="{DF92F5C6-9D07-4187-81F7-A0378796E67E}" Name="Customer_data_Profiling">
+      <DtsConnectionManagerID>Customer_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{21C95A95-62DA-4BCD-A19C-ACE05F42B6E1}" Name="Feedback_data_Profiling">
+      <DtsConnectionManagerID>Feedback_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{BF61955C-13F4-4FF5-8A9F-55A57A174790}" Name="LAPTOP-JEV89DM4.Retail_Transactions_Staging.sa">
+      <DtsConnectionManagerID>LAPTOP-JEV89DM4.Retail_Transactions_Staging.sa</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{8543CEAC-C11F-43BD-BC12-023D553B2697}" Name="Order_data_Profiling">
+      <DtsConnectionManagerID>Order_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{5E6801CB-7B54-448B-9585-48272DE81608}" Name="Order_Item_data_Profiling">
+      <DtsConnectionManagerID>Order_Item_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{87ED2D67-F339-480E-A8F5-A9B8824D485C}" Name="Product_data_Profiling">
+      <DtsConnectionManagerID>Product_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+    <DtsDataSource ID="{E5033DD9-E842-4E4A-9163-1E5D4205922F}" Name="Shipping_data_Profiling">
+      <DtsConnectionManagerID>Shipping_data_Profiling</DtsConnectionManagerID>
+    </DtsDataSource>
+  </DataSources>
+  <DataProfileInput>
+    <ProfileMode>Exact</ProfileMode>
+    <Timeout>0</Timeout>
+    <Requests>
+      <ColumnNullRatioProfileRequest ID="NullRatioReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <Column IsWildCard="true" />
+      </ColumnNullRatioProfileRequest>
+      <ColumnStatisticsProfileRequest ID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <Column IsWildCard="true" />
+      </ColumnStatisticsProfileRequest>
+      <ColumnLengthDistributionProfileRequest ID="LengthDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <Column IsWildCard="true" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+      </ColumnLengthDistributionProfileRequest>
+      <ColumnValueDistributionProfileRequest ID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <Column IsWildCard="true" />
+        <Option>FrequentValues</Option>
+        <FrequentValueThreshold>0.001</FrequentValueThreshold>
+      </ColumnValueDistributionProfileRequest>
+      <ColumnPatternProfileRequest ID="PatternReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <Column IsWildCard="true" />
+        <MaxNumberOfPatterns>10</MaxNumberOfPatterns>
+        <PercentageDataCoverageDesired>95</PercentageDataCoverageDesired>
+        <CaseSensitive>false</CaseSensitive>
+        <Delimiters> \t\r\n</Delimiters>
+        <Symbols>,.;:-"'`~=&amp;/\\@!?()&lt;&gt;[]{}|#*^%</Symbols>
+        <TagTableName />
+      </ColumnPatternProfileRequest>
+      <CandidateKeyProfileRequest ID="KeyReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <KeyColumns>
+          <Column IsWildCard="true" />
+        </KeyColumns>
+        <ThresholdSetting>Specified</ThresholdSetting>
+        <KeyStrengthThreshold>0.95</KeyStrengthThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </CandidateKeyProfileRequest>
+      <FunctionalDependencyProfileRequest ID="FDReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table Schema="dbo" Table="StgFeedback" />
+        <DeterminantColumns>
+          <Column IsWildCard="true" />
+        </DeterminantColumns>
+        <DependentColumn IsWildCard="true" />
+        <ThresholdSetting>Specified</ThresholdSetting>
+        <FDStrengthThreshold>0.95</FDStrengthThreshold>
+        <VerifyOutputInFastMode>false</VerifyOutputInFastMode>
+        <MaxNumberOfViolations>100</MaxNumberOfViolations>
+      </FunctionalDependencyProfileRequest>
+    </Requests>
+  </DataProfileInput>
+  <DataProfileOutput>
+    <Profiles>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Transaction_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Customer_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_Text" SqlDbType="NVarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnNullRatioProfile ProfileRequestID="NullRatioReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Ratings" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NullCount>0</NullCount>
+      </ColumnNullRatioProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>1</MinValue>
+        <MaxValue>98517</MaxValue>
+        <Mean>49259</Mean>
+        <StdDev>28439.4082334121</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Transaction_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>1000007</MinValue>
+        <MaxValue>9999995</MaxValue>
+        <Mean>5496383.36738837</Mean>
+        <StdDev>2595364.32611094</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Customer_ID" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>10006</MinValue>
+        <MaxValue>99998</MaxValue>
+        <Mean>55027.3488737984</Mean>
+        <StdDev>25936.3688134964</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnStatisticsProfile IsExact="true" ProfileRequestID="StatisticsReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Ratings" SqlDbType="Decimal" MaxLength="0" Precision="18" Scale="0" LCID="-1" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <MinValue>0</MinValue>
+        <MaxValue>5</MaxValue>
+        <Mean>3.15908929423348</Mean>
+        <StdDev>1.32316276447187</StdDev>
+      </ColumnStatisticsProfile>
+      <ColumnLengthDistributionProfile ProfileRequestID="LengthDistReq" IsExact="true">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_Text" SqlDbType="NVarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <IgnoreLeadingSpace>false</IgnoreLeadingSpace>
+        <IgnoreTrailingSpace>true</IgnoreTrailingSpace>
+        <MinLength>0</MinLength>
+        <MaxLength>9</MaxLength>
+        <LengthDistribution>
+          <LengthDistributionItem>
+            <Length>0</Length>
+            <Count>61</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>9</Length>
+            <Count>32886</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>3</Length>
+            <Count>14079</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>7</Length>
+            <Count>20646</Count>
+          </LengthDistributionItem>
+          <LengthDistributionItem>
+            <Length>4</Length>
+            <Count>30845</Count>
+          </LengthDistributionItem>
+        </LengthDistribution>
+      </ColumnLengthDistributionProfile>
+      <ColumnValueDistributionProfile IsExact="true" ProfileRequestID="ValueDistReq">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_Text" SqlDbType="NVarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <NumberOfDistinctValues>5</NumberOfDistinctValues>
+        <ValueDistribution>
+          <ValueDistributionItem>
+            <Value>Excellent</Value>
+            <Count>32886</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Good</Value>
+            <Count>30845</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Bad</Value>
+            <Count>14079</Count>
+          </ValueDistributionItem>
+          <ValueDistributionItem>
+            <Value>Average</Value>
+            <Count>20646</Count>
+          </ValueDistributionItem>
+        </ValueDistribution>
+      </ColumnValueDistributionProfile>
+      <ColumnPatternProfile ProfileRequestID="PatternReq" IsExact="false">
+        <DataSourceID>{BF61955C-13F4-4FF5-8A9F-55A57A174790}</DataSourceID>
+        <Table DataSource="LAPTOP-JEV89DM4" Database="Retail_Transactions_Staging" Schema="dbo" Table="StgFeedback" RowCount="98517" />
+        <Column Name="Feedback_Text" SqlDbType="NVarChar" MaxLength="50" Precision="255" Scale="255" LCID="1033" CodePage="0" IsNullable="true" StringCompareOptions="0" />
+        <TopRegexPatterns>
+          <PatternDistributionItem>
+            <RegexText>EXCELLENT</RegexText>
+            <Frequency>34</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>AVERAGE</RegexText>
+            <Frequency>20</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>GOOD</RegexText>
+            <Frequency>32</Frequency>
+          </PatternDistributionItem>
+          <PatternDistributionItem>
+            <RegexText>BAD</RegexText>
+            <Frequency>14</Frequency>
+          </PatternDistributionItem>
+        </TopRegexPatterns>
+      </ColumnPatternProfile>
+    </Profiles>
+  </DataProfileOutput>
+</DataProfile>
